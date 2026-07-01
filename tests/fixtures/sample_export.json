@@ -1,0 +1,34 @@
+{
+  "roles": [
+    {
+      "name": "admin-role",
+      "arn": "arn:aws:iam::123456789012:role/admin-role",
+      "actions": ["iam:AttachUserPolicy", "iam:PutUserPolicy"],
+      "trust_principals": ["role/ci-deploy-role"]
+    },
+    {
+      "name": "ci-deploy-role",
+      "arn": "arn:aws:iam::123456789012:role/ci-deploy-role",
+      "actions": ["s3:GetObject", "sts:AssumeRole"],
+      "trust_principals": ["user/alice"]
+    },
+    {
+      "name": "lambda-exec-role",
+      "arn": "arn:aws:iam::123456789012:role/lambda-exec-role",
+      "actions": ["iam:PassRole", "lambda:UpdateFunctionCode"],
+      "trust_principals": []
+    }
+  ],
+  "users": [
+    {
+      "name": "alice",
+      "arn": "arn:aws:iam::123456789012:user/alice",
+      "actions": ["sts:AssumeRole"]
+    },
+    {
+      "name": "bob",
+      "arn": "arn:aws:iam::123456789012:user/bob",
+      "actions": ["iam:CreateAccessKey"]
+    }
+  ]
+}
